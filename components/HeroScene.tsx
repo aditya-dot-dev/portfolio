@@ -10,10 +10,14 @@ const skills = [
   { name: "React", pos: [2.5, 1, -1] as [number, number, number] },
   { name: "Next.js", pos: [-2, 2, -1.5] as [number, number, number] },
   { name: "TypeScript", pos: [0, -2.5, 0.5] as [number, number, number] },
-  { name: "Framer Motion", pos: [-3, -0.5, 0] as [number, number, number] },
+  { name: "Node.js", pos: [-3, -0.5, 0] as [number, number, number] },
   { name: "Tailwind CSS", pos: [2, -1.5, -2] as [number, number, number] },
   { name: "Stripe", pos: [3.5, -0.5, 1] as [number, number, number] },
   { name: "Pusher", pos: [-1.5, -1.5, 2] as [number, number, number] },
+  { name: "Express.js", pos: [0.15, 2.7, 0.4] as [number, number, number] },
+  { name: "PostgreSQL", pos: [3.1, -2.2, -0.4] as [number, number, number] },
+  { name: "MongoDB", pos: [1.15, 2.15, -2.5] as [number, number, number] },
+  { name: "WebSockets", pos: [2.7, 2.15, 1.35] as [number, number, number] },
 ];
 
 function SkillsOrbs() {

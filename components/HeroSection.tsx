@@ -57,29 +57,29 @@ export default function HeroSection() {
       >
         <motion.h1
           variants={itemVariants}
-          className="text-6xl md:text-8xl lg:text-9xl font-clash font-bold text-foreground mb-4 tracking-tight drop-shadow-2xl"
+          className="max-w-full text-[clamp(1.7rem,6.2vw,4.5rem)] leading-[1.05] font-clash font-bold text-foreground mb-4 tracking-tight drop-shadow-2xl whitespace-nowrap"
         >
-          ADITYA
+          Aditya Chauhan
         </motion.h1>
         
         <motion.p
           variants={itemVariants}
-          className="text-lg md:text-2xl font-sora text-white/60 mb-8 tracking-widest font-light"
+          className="text-sm sm:text-lg md:text-2xl font-sora text-white/60 mb-8 tracking-wide sm:tracking-widest font-light text-balance"
         >
-          Frontend Engineer · Builder · Creative
+          Frontend-Focused Full-Stack Engineer · Product Builder
         </motion.p>
 
         <motion.div
           variants={itemVariants}
-          className="h-20" /* Fixed height to prevent layout shift during typewriter */
+          className="min-h-20"
         >
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.5, duration: 1 }}
-            className="text-base md:text-xl text-white/80 max-w-2xl mx-auto font-light leading-relaxed"
+            className="text-base md:text-xl text-white/80 max-w-2xl mx-auto font-light leading-relaxed text-balance"
           >
-            &quot;Turning code into experiences. Turning ideas into products. Turning tools into art.&quot;
+            Building fast, scalable web applications with React, Next.js, TypeScript & Node.js — from crisp UIs to real-time systems.
           </motion.p>
         </motion.div>
       </motion.div>
