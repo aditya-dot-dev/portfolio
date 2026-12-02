@@ -1,9 +1,18 @@
 "use client";
 
 import { motion, useScroll, useTransform, useInView } from "framer-motion";
-import { useRef, useEffect, useState } from "react";
+import { useRef, useEffect, useState, type ReactNode } from "react";
 
-const nodes = [
+interface JourneyNode {
+  id: string;
+  label: string;
+  period?: string;
+  quote: string | null;
+  highlight: boolean;
+  content: ReactNode;
+}
+
+const nodes: JourneyNode[] = [
   {
     id: "NODE_1",
     label: "Associate Software Engineer · Trigvent Solutions",
@@ -58,6 +67,14 @@ const nodes = [
     label: "Software Engineer (Promoted)",
     quote: "The work spoke. The title followed.",
     highlight: true,
+    content: null,
+  },
+  {
+    id: "NODE_6",
+    label: "Frontend Developer · Knowella",
+    period: "April 2026 – August 2026",
+    quote: null,
+    highlight: false,
     content: null,
   },
 ];
@@ -146,15 +163,23 @@ export default function JourneySection() {
               <div className={`p-6 md:p-10 rounded-2xl backdrop-blur-sm border transition-all duration-500
                 ${node.highlight ? "bg-cyanGlow/10 border-cyanGlow/30 shadow-[0_0_40px_rgba(34,211,238,0.1)] hover:border-cyanGlow/60" : "bg-white/[0.02] border-white/5 hover:border-white/20 hover:bg-white/[0.04]"}
               `}>
-                <h3 className={`text-2xl md:text-3xl font-clash font-bold mb-4
+                <h3 className={`text-2xl md:text-3xl font-clash font-bold ${node.period || node.quote ? "mb-4" : ""}
                   ${node.highlight ? "text-cyanGlow drop-shadow-[0_0_8px_rgba(34,211,238,0.8)]" : "text-white"}
                 `}>
                   {node.label}
                 </h3>
-                
-                <p className="font-sora text-lg md:text-xl text-white/70 italic font-light">
-                  &quot;{node.quote}&quot;
-                </p>
+
+                {node.period && (
+                  <p className="font-sora text-xs md:text-sm text-electricBlue font-semibold uppercase tracking-widest">
+                    {node.period}
+                  </p>
+                )}
+
+                {node.quote && (
+                  <p className="font-sora text-lg md:text-xl text-white/70 italic font-light">
+                    &quot;{node.quote}&quot;
+                  </p>
+                )}
 
                 {node.content && (
                   <div className="mt-8">
